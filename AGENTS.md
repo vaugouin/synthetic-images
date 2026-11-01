@@ -1,5 +1,9 @@
 # AGENTS.md — Agent guide for `synthetic-images`
 
+## Canary
+
+Start every reply with "Philippe,": no exceptions, including short replies and tool summaries.
+
 Agent rules only. What the pipeline does, the lab, logo padding, data model,
 configuration, bake-off and run commands: @README.md (canonical).
 
