@@ -13,7 +13,7 @@ configuration, bake-off and run commands: @README.md (canonical).
 
 ## Ecosystem and layout
 
-Agent BBB sibling (`%USERPROFILE%/Code/<repo>`, `github.com/vaugouin/<repo>`), built like the
+Cinephile App sibling (`%USERPROFILE%/Code/<repo>`, `github.com/vaugouin/<repo>`), built like the
 crawlers: a Python Docker container on the shared `T_WC_*` database through **`citizenphil.py`**,
 a verbatim copy shared across repos: do not edit it here, never change its signatures.
 
