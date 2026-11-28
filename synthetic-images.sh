@@ -23,7 +23,11 @@ f_runlogged() {
     {
         trap '' HUP
         echo "=== $process started $(date '+%Y-%m-%d %H:%M:%S') ==="
-        docker run -e PYTHONUNBUFFERED=1 "$@"
+        # setsid -w: the docker client gets its own session, away from the terminal that
+        # launched it. Attached (no -d), it forwards every signal to the container, so a
+        # Ctrl+C meant for `docker logs -f` killed the run too (wikidata-crawler, 2026-11-28,
+        # status 130 after 35 s). -w waits and keeps the exit status for the last log line.
+        setsid -w docker run -e PYTHONUNBUFFERED=1 "$@"
         status=$?
         echo "=== $process exited with status $status at $(date '+%Y-%m-%d %H:%M:%S') ==="
     } >> "$log" 2>&1 < /dev/null &
